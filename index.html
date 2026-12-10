@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Don’t Get Hooked: Phishing Awareness Module</title>
+<meta name="claude:search" content="An interactive cybersecurity training module for Endicott College students on phishing, smishing and vishing. Includes four hands-on activities (spot the phish, would you fall for it, device diagnosis, one-minute response drill) and a final assessment with open questions and a quiz. Resembles an online security awareness course.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef4f5;--card:#fff;--ink:#0e2a3a;--mute:#4b6572;--line:#c9d9dd;--teal:#1b7f86;--hook:#f2b705;--bad:#b5301f;--good:#1d7a45;--badbg:#fbe7e3;--goodbg:#e2f4e9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1c26;--card:#12303f;--ink:#e6f1f3;--mute:#9db7c0;--line:#27495a;--teal:#52c1c8;--hook:#f2b705;--bad:#ff8b78;--good:#6fd69a;--badbg:#3a1d1a;--goodbg:#143325;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1c26;--card:#12303f;--ink:#e6f1f3;--mute:#9db7c0;--line:#27495a;--teal:#52c1c8;--bad:#ff8b78;--good:#6fd69a;--badbg:#3a1d1a;--goodbg:#143325;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;line-height:1.1;margin:0}
+main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 28px}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;letter-spacing:-.03em}
+h1 span{display:inline-block;border-bottom:.14em solid var(--hook)}
+.sub{color:var(--mute);max-width:56ch;margin:16px 0 0}
+.obj{margin-top:20px;padding:14px 18px;border-left:5px solid var(--hook);background:var(--card)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+nav a{padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;background:var(--card);font-size:.92rem}
+nav a:hover,nav a:focus-visible{border-color:var(--teal);outline:2px solid var(--teal);outline-offset:2px}
+section{margin-top:44px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.meta{color:var(--mute);font-size:.92rem;margin:6px 0 16px}
+.msg{font-size:1.08rem}
+.know{margin:14px 0;color:var(--mute)}
+.act{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+h3{font-size:1.2rem;margin-bottom:6px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 18px;font-weight:700;margin-top:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.item{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.item:hover{border-color:var(--teal)}
+.item[aria-pressed="true"]{border-color:var(--hook);box-shadow:inset 6px 0 0 var(--hook)}
+.item.good{border-color:var(--good);background:var(--goodbg)}
+.item.bad{border-color:var(--bad);background:var(--badbg)}
+.item small{display:block;color:var(--mute)}
+.from{font-weight:700}
+.fb{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--bg);font-size:.95rem}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.timer{font:800 3rem "Bricolage Grotesque",sans-serif;color:var(--bad)}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0}
+.chk input{width:22px;height:22px;accent-color:var(--teal)}
+textarea{width:100%;min-height:80px;margin-top:8px;border:2px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.q{margin-top:24px}
+.sample{margin-top:8px;padding:10px 14px;background:var(--goodbg);border-radius:8px;font-size:.95rem}
+.scenario{padding:14px;background:var(--bg);border-radius:10px;margin:10px 0;font-style:italic}
+footer{margin-top:40px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">Endicott College Cybersecurity Awareness Program</p>
+<h1>Don’t get <span>hooked</span></h1>
+<p class="sub">Phishing isn’t just an email with a bad link. It can drain accounts, cost people jobs and upend someone’s life. This module takes about an hour.</p>
+<div class="obj"><strong>Module 1: Phishing awareness and defense.</strong> You will learn to spot common types of phishing, recognize the warning signs, and respond quickly when something looks wrong.</div>
+<nav aria-label="Sections"><a href="#s1">1.1 Intro</a><a href="#s2">1.2 Infiltration</a><a href="#s3">1.3 Signs</a><a href="#s4">1.4 Responding</a><a href="#assess">Assessment</a></nav>
+</header>
+
+<section id="s1" class="sec"><h2>1.1 Introduction to phishing</h2><p class="meta">About 10–15 minutes</p>
+<p class="msg">Phishing comes in several forms: emails, <strong>smishing</strong> (text messages) and <strong>vishing</strong> (voice calls). Whatever the channel, the goal is the same: get you to hand over access.</p>
+<p class="know">Real phishing emails share a common anatomy. Look for it as you go.</p>
+<div class="act"><h3>Activity: Don’t get hooked</h3><p>Six emails are in your inbox. Two are phishing. Tap the ones you think are fake, then check your picks.</p><div id="mails"></div><button class="btn" id="mailBtn">Check my picks</button><div id="mailFb"></div></div></section>
+
+<section id="s2" class="sec"><h2>1.2 Infiltration</h2><p class="meta">About 15–20 minutes</p>
+<p class="msg">Attackers get in through infected links in email or SMS, impersonation and even cloned voices. Phishing is not high-tech hacking. It works because people react to their emotions.</p>
+<div class="act"><h3>Activity: Would you fall for it?</h3><p>Pick what you would honestly do. Afterward, notice which feeling was being used on you.</p><div id="scen"></div></div></section>
+
+<section id="s3" class="sec"><h2>1.3 Signs of infection</h2><p class="meta">About 15 minutes</p>
+<p class="msg">Common symptoms: slow, sluggish performance, random pop-up ads, locked accounts, and redirects to websites you never chose.</p>
+<p class="know">Catching these signs early is what prevents major damage.</p>
+<div class="act"><h3>Activity: Diagnosis</h3><p>Five devices, five descriptions. Two were hit by phishing, smishing or vishing. Tap the compromised ones.</p><div id="devs"></div><button class="btn" id="devBtn">Diagnose</button><div id="devFb"></div></div></section>
+
+<section id="s4" class="sec"><h2>1.4 Responding</h2><p class="meta">About 10 minutes</p>
+<p class="msg">If you think your device is compromised, <strong>disconnect it from the internet immediately</strong>. Then, from a clean device, change the passwords that protect sensitive information.</p>
+<div class="act"><h3>Activity: Time’s running out</h3><p>You just found an infection. You have one minute to disconnect the device and change two important passwords. Start the clock, then tick each step as you complete it.</p>
+<div class="timer" id="clock" aria-live="off">60</div>
+<div id="steps"><label class="chk"><input type="checkbox" disabled> Disconnect the device from the internet</label><label class="chk"><input type="checkbox" disabled> From a clean device, change password 1 (email or school account)</label><label class="chk"><input type="checkbox" disabled> From a clean device, change password 2 (bank or other sensitive account)</label></div>
+<button class="btn" id="go">Start the clock</button><div id="clockFb" role="status"></div></div></section>
+
+<section id="assess" class="sec"><h2>Module assessment</h2>
+<p class="meta">Part A tests behavior. Part B tests knowledge.</p>
+<h3>Part A: In your own words</h3>
+<p>Answer each question, then reveal sample answers to compare. If yours falls short, use the sample to see what a stronger answer includes.</p>
+<div id="open"></div>
+<h3 style="margin-top:36px">Part B: Quiz</h3><div id="quiz"></div><button class="btn" id="quizBtn">Submit quiz</button><div id="quizFb" role="status"></div></section>
+<footer>Don’t Get Hooked · created by Ethan Morris for Endicott College students</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+
+/* 1.1 */
+const mails=[
+{f:"Endicott IT Help",a:"helpdesk@endicott-itsupport.co",s:"Password expires in 2 hours",b:"Verify your login now or your account will be locked.",p:1,w:"Lookalike domain (not endicott.edu) plus a deadline meant to rush you."},
+{f:"Registrar",a:"registrar@endicott.edu",s:"Spring schedule posted",b:"Your schedule is ready. Log in to the portal the way you normally do.",w:"Real domain, no pressure, and it sends you to your usual portal."},
+{f:"Dining Services",a:"dining@endicott.edu",s:"Your meal plan receipt",b:"Thanks for your purchase. No action is needed.",w:"Nothing is asked of you."},
+{f:"Delivery Update",a:"track@amaz0n-parcels.net",s:"Package held: pay $1.99 fee",b:"Pay the fee in the next 24 hours or your package is returned.",p:1,w:"“amaz0n” with a zero, a small payment request and a ticking clock."},
+{f:"Prof. Alvarez",a:"alvarez@endicott.edu",s:"Reading for Thursday",b:"Please read chapters 4 and 5 before class.",w:"Expected sender, ordinary request."},
+{f:"Career Center",a:"careers@endicott.edu",s:"Career fair next Tuesday",b:"Details are posted on the events page.",w:"No links to click, no personal info requested."}];
+const mp=new Set();
+mails.forEach((m,i)=>{const b=el("button","item",`<span class="from">${m.f}</span> &lt;${m.a}&gt;<small><strong>${m.s}</strong>: ${m.b}</small>`);b.setAttribute("aria-pressed","false");
+b.onclick=()=>{mp.has(i)?mp.delete(i):mp.add(i);b.setAttribute("aria-pressed",mp.has(i))};b.id="m"+i;$("mails").append(b)});
+$("mailBtn").onclick=()=>{let n=0;const out=[];mails.forEach((m,i)=>{const b=$("m"+i);b.disabled=true;const hit=!!m.p===mp.has(i);if(hit)n++;
+b.classList.add(hit?"good":"bad");out.push(`<p><span class="${hit?"ok":"no"}">${m.p?"Phishing":"Legitimate"}.</span> ${m.w}</p>`)});
+$("mailFb").innerHTML=`<div class="fb"><p><strong>${n} of 6 correct.</strong> Common anatomy: odd sender domains, urgency, and requests for money or logins.</p>${out.join("")}</div>`;$("mailBtn").disabled=true};
+
+/* 1.2 */
+const sc=[
+{t:"Text message: “Your bank flagged an $842 charge. Tap here to dispute it now.”",e:"Fear",o:["Tap the link right away","Call the number on the back of my bank card","Ignore it and never check"],g:1,x:"Fear pushes you to act before thinking. Use a number you already trust."},
+{t:"Voicemail in your cousin’s voice: “I’m in trouble and need gift cards right now. Don’t tell anyone.”",e:"Urgency and fear",o:["Buy the gift cards and send the codes","Hang up and call my cousin on their known number","Reply with a text asking what happened"],g:1,x:"Voices can be cloned. Secrecy and speed are the tells. Verify through a separate channel."},
+{t:"Email: “You’ve been selected for a free $500 gift card. Claim it before midnight.”",e:"Curiosity (and greed)",o:["Click to see if it’s real","Delete it and report it to IT","Forward it to friends so they can claim it too"],g:1,x:"Curiosity is a lever too. Real prizes don’t arrive unprompted."}];
+sc.forEach(s=>{const d=el("div","",`<div class="scenario">${s.t}</div>`),fb=el("div");
+s.o.forEach((o,i)=>{const b=el("button","item",o);b.onclick=()=>{d.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(j==s.g)x.classList.add("good");else if(j==i)x.classList.add("bad")});
+fb.innerHTML=`<div class="fb"><p><span class="${i==s.g?"ok":"no"}">${i==s.g?"Good call.":"That’s the hook."}</span> The emotion being used: <strong>${s.e}</strong>. ${s.x}</p></div>`};d.append(b)});d.append(fb);$("scen").append(d)});
+
+/* 1.3 */
+const devs=[
+{d:"Laptop: runs sluggish since you clicked a link in an email yesterday, and pop-up ads appear on the desktop.",c:1},
+{d:"Phone: battery is low after a long day of video calls. Otherwise normal.",c:0},
+{d:"Laptop: searches open random websites, and two accounts have logged you out and locked you.",c:1},
+{d:"Tablet: installed an update overnight and restarted once.",c:0},
+{d:"Desktop: fan is loud while you play a demanding game.",c:0}];
+const dp=new Set();
+devs.forEach((v,i)=>{const b=el("button","item",v.d);b.id="d"+i;b.setAttribute("aria-pressed","false");b.onclick=()=>{dp.has(i)?dp.delete(i):dp.add(i);b.setAttribute("aria-pressed",dp.has(i))};$("devs").append(b)});
+$("devBtn").onclick=()=>{let n=0;devs.forEach((v,i)=>{const b=$("d"+i);b.disabled=true;const hit=!!v.c===dp.has(i);if(hit)n++;b.classList.add(hit?"good":"bad")});
+$("devFb").innerHTML=`<div class="fb"><p><strong>${n} of 5 correct.</strong> Devices 1 and 3 show the infection signs: sluggishness and pop-ups, then redirects and locked accounts. The others have ordinary explanations.</p></div>`;$("devBtn").disabled=true};
+
+/* 1.4 */
+let tm,left=60;const boxes=[...document.querySelectorAll("#steps input")];
+const stop=()=>clearInterval(tm);
+const chk=()=>{if(boxes.every(b=>b.checked)){stop();boxes.forEach(b=>b.disabled=true);$("clockFb").innerHTML=`<div class="fb"><span class="ok">Contained with ${left} seconds to spare.</span> Disconnecting first stops the attacker’s access. Changing passwords from a clean device keeps them from being stolen again. This is why knowing your key passwords matters.</div>`;$("go").disabled=false;$("go").textContent="Try again"}};
+boxes.forEach(b=>b.onchange=chk);
+$("go").onclick=()=>{stop();left=60;$("clock").textContent=left;$("clockFb").innerHTML="";boxes.forEach(b=>{b.checked=false;b.disabled=false});$("go").disabled=true;
+tm=setInterval(()=>{left--;$("clock").textContent=left;if(left<=0){stop();boxes.forEach(b=>b.disabled=true);$("go").disabled=false;$("go").textContent="Try again";$("clockFb").innerHTML=`<div class="fb"><span class="no">Time’s up.</span> Every minute online gives an attacker more access. Practice the order: disconnect, then change passwords from a clean device.</div>`}},1000)};
+
+/* Assessment A */
+const open=[
+{q:"List two reasons why phishing can be so harmful to the victim.",a:["Major financial loss: money can be stolen from your accounts.","On a work computer, a victim could lose their job depending on the damage."]},
+{q:"How does phishing target human psychology?",a:["It creates urgency, like “you have 2 hours to enter your password or be penalized.”","It creates fear, warning of major consequences if you don’t act."]},
+{q:"Why is it important to know what links you click and who you send personal info to?",a:["A link may be malicious and infect your device with viruses.","The person on the other end could be a phisher trying to steal your information."]}];
+open.forEach(o=>{const d=el("div","q",`<p><strong>${o.q}</strong></p><textarea aria-label="${o.q}"></textarea>`),s=el("div"),b=el("button","btn","Show sample answers");
+b.onclick=()=>{s.innerHTML=`<div class="sample">${o.a.map(x=>`<p style="margin:4px 0">• ${x}</p>`).join("")}</div>`;b.disabled=true};d.append(b,s);$("open").append(d)});
+
+/* Assessment B */
+const qz=[
+{q:"What should you do if you suspect a phishing attempt?",o:["Reply to the email or message","Just ignore it","Report the email to IT","Send it to your friends and family"],g:2},
+{q:"What are common warning signs of phishing emails? (Choose the best answer.)",o:["Spelling mistakes and malicious links","Correct spelling, and asks for personal information","No sense of urgency and no fear factor","The email is from a friend or family member"],g:0},
+{q:"Why should you avoid clicking links or attachments from suspicious emails?",o:["They could contain viruses","They can give you free money","They are harmless, so there’s nothing to worry about","They could cause minor technical issues, but nothing major"],g:0},
+{q:"What should you do if you accidentally click on a phishing email?",o:["Don’t tell anyone and bury it","Report it to IT immediately and change your passwords","Ignore it and hope for the best","Try to fix it yourself"],g:1}];
+const ans={};
+qz.forEach((q,i)=>{const f=el("fieldset","q");f.style.cssText="border:0;padding:0;margin:24px 0 0";f.append(el("legend","",`<strong>${i+1}. ${q.q}</strong>`));
+q.o.forEach((o,j)=>{const l=el("label","item",`<input type="radio" name="q${i}" value="${j}"> ${o}`);l.style.cursor="pointer";l.onchange=()=>ans[i]=j;f.append(l)});$("quiz").append(f)});
+$("quizBtn").onclick=()=>{if(Object.keys(ans).length<qz.length){$("quizFb").innerHTML=`<div class="fb"><span class="no">Answer all four questions first.</span></div>`;return}
+let n=0;document.querySelectorAll("#quiz fieldset").forEach((f,i)=>{f.querySelectorAll("label").forEach((l,j)=>{l.querySelector("input").disabled=true;if(j==qz[i].g)l.classList.add("good");else if(j==ans[i])l.classList.add("bad")});if(ans[i]==qz[i].g)n++});
+$("quizFb").innerHTML=`<div class="fb"><strong>Score: ${n} of 4.</strong> ${n==4?"Nicely done. You’re hard to hook.":"Review the green answers, then revisit the sections above."}</div>`;$("quizBtn").disabled=true};
+</script>
+</body>
+</html>
